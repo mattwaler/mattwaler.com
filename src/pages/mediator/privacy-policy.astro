@@ -1,0 +1,70 @@
+---
+import Markdown from '../../layouts/Markdown.astro'
+import type { PageMeta } from '../../layouts/Layout.astro'
+import { SITE } from '../../data/schema'
+
+const url = `${SITE}/mediator/privacy-policy`
+
+const meta: PageMeta = {
+  title: 'Mediator Privacy Policy',
+  description: 'Mediator does not collect, track, or store any of your data. Everything you create stays on your devices and in your own iCloud account.',
+  schema: {
+    breadcrumbs: [{ name: 'Mediator Privacy Policy', url }],
+  },
+}
+---
+
+<Markdown meta={meta}>
+  <p><em>Last updated: November 27, 2026</em></p>
+
+  <p>
+    This privacy policy explains how Mediator ("the app") handles your information.
+    The short version: I don't collect any of your data, and I can't see any of it.
+  </p>
+
+  <h2>Information I collect</h2>
+  <p>
+    None. Mediator has no accounts, no sign-up, and no servers of its own. The app does not
+    collect, transmit, sell, or share any personal information, usage data, or content you create.
+  </p>
+
+  <h2>Where your data is stored</h2>
+  <p>
+    Everything you create in Mediator is stored on your device and synced through your own
+    private iCloud account using Apple's iCloud services. That data belongs to you and is only
+    accessible to you through your Apple ID. I have no way to view, access, or recover it.
+  </p>
+  <p>
+    iCloud storage and sync are provided by Apple and are covered by <a href="https://www.apple.com/legal/privacy/">Apple's Privacy Policy</a>. You can turn off
+    iCloud sync for Mediator at any time in your device's Settings, and deleting the app's data
+    from iCloud removes it permanently.
+  </p>
+
+  <h2>Analytics and tracking</h2>
+  <p>
+    Mediator does not include any analytics, advertising, or tracking tools, and it does not use
+    any third-party SDKs that collect data. The app does not track you across other apps or websites.
+  </p>
+  <p>
+    If you have chosen to share analytics with app developers in your device's settings, Apple may
+    provide me with anonymous, aggregated information such as crash reports and download counts.
+    This information cannot be used to identify you.
+  </p>
+
+  <h2>Children's privacy</h2>
+  <p>
+    Because Mediator does not collect any personal information, it does not knowingly collect
+    information from children under 13 or anyone else.
+  </p>
+
+  <h2>Changes to this policy</h2>
+  <p>
+    If this policy ever changes, the updated version will be posted on this page with a new
+    "last updated" date.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    If you have any questions about this privacy policy, please reach out through the <a href="/contact">contact page</a>.
+  </p>
+</Markdown>
