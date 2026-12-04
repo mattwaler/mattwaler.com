@@ -1,10 +1,22 @@
 import { cdn } from './images.js'
 
-/** CDN screenshot for a project, shared by the card UI and structured data. */
+/**
+ * CDN screenshot for a project, shared by the card UI and structured data.
+ * Set `imageVersion` when a project's screenshot is replaced, since the CDN and browsers cache it for a month.
+ */
 export const projectImageUrl = (project) =>
-  cdn(`projects/${project.title.toLowerCase().replace(/\s+/g, '-')}.webp`)
+  cdn(`projects/${project.title.toLowerCase().replace(/\s+/g, '-')}.webp${project.imageVersion ? `?v=${project.imageVersion}` : ''}`)
 
 export default [
+  {
+    title: "Mediator",
+    description:
+      "Mediator is a media backlog tracker. Keep movies, shows, games, albums, and books in one list, rate and review what you finish, import from Letterboxd and Goodreads, and stay synced with iCloud.",
+    link: "/mediator",
+    tools: ["Swift"],
+    imageVersion: 1,
+    category: "EntertainmentApplication",
+  },
   {
     title: "TrendyMinds",
     description:
@@ -14,19 +26,20 @@ export default [
     trendy: true,
   },
   {
-    title: "Repeaters",
-    description:
-      "Repeaters is a recurring task tracker. You can create repeating items, custom groups, and unscheduled items, get completion history and push notifications when things are due, and back everything up to CSV.",
-    link: "/repeaters",
-    tools: ["Swift"],
-    category: "ProductivityApplication",
-  },
-  {
     title: "Kings Court Landscaping",
     description:
       "A fully static marketing website for a local landscaping company that provides lots of different services.",
     link: "https://kingscourtlandscaping.com",
     tools: ["Astro", "Tailwind", "Alpine"],
+  },
+  {
+    title: "Repeaters",
+    description:
+      "Repeaters is a recurring task tracker. You can create repeating items and anytime items, filter by group, pick a theme color, get completion history and push notifications when things are due, and back everything up to CSV.",
+    link: "/repeaters",
+    tools: ["Swift"],
+    imageVersion: 5,
+    category: "ProductivityApplication",
   },
   {
     title: "Hamilton Exhibits",

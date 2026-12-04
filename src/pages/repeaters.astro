@@ -8,54 +8,61 @@ import type { PageMeta } from '../layouts/Layout.astro'
 import { SITE, personRef } from '../data/schema'
 import { cdn } from '../data/images.js'
 
-const shot = (file: string) => cdn(`repeaters/${file}`)
+// Bump `v` whenever the images are replaced, since the CDN and browsers cache them for a month
+const shot = (file: string) => cdn(`repeaters/${file}?v=5`)
 
 const download = 'https://apps.apple.com/us/app/repeaters-track-repeat-todos/id6478084115'
 
 const features = [
   {
     heading: 'Create items with custom intervals.',
-    subheading: "Add an item, set the interval for completion, and you'll get a notification when it's time to do it.",
+    subheading: "Add an item, set how often it repeats, and you'll get a notification when it's due. Upcoming sorts everything into Overdue, Today, Next 7 Days and Later.",
     image: shot('item.webp'),
-    alt: 'Repeaters item detail screen with a custom repeat interval',
+    alt: 'Repeaters Upcoming list next to an item with a custom repeat interval',
   },
   {
     heading: 'Track the things you do whenever.',
-    subheading: "Turn off notifications for tasks without a schedule, like washing the car. They get their own list and show how long it's been since you last did them.",
-    image: shot('unscheduled.webp'),
-    alt: 'Repeaters unscheduled items list showing time since last completion',
+    subheading: "Turn off notifications for tasks without a schedule, like washing the car. They get their own Anytime tab and show how long it's been since you last did them.",
+    image: shot('anytime.webp'),
+    alt: 'Repeaters Anytime tab showing time since each item was last done',
+  },
+  {
+    heading: 'Filter your list by group.',
+    subheading: 'Tap a group at the top of any list to see just its items. Add, edit and reorder groups in Settings, with dozens of bright colors and icons to choose from.',
+    image: shot('groups.webp'),
+    alt: 'Repeaters group settings next to the Upcoming list filtered to the Health group',
     isNew: true,
   },
   {
-    heading: 'Create groups to keep items organized.',
-    subheading: 'Break up your tasks into groups to keep things clean. Choose from dozens of bright colors and icons to make each one your own.',
-    image: shot('groups.webp'),
-    alt: 'Repeaters groups list with custom colors and icons',
-  },
-  {
     heading: 'Perform quick actions with a single tap.',
-    subheading: 'Postpone an item or log a missed completion right from the list, or from the item itself.',
+    subheading: 'Log a completion you forgot to mark, or postpone an item, right from the list or from the item itself.',
     image: shot('quick.webp'),
-    alt: 'Quick actions to postpone or mark a missed completion in Repeaters',
+    alt: 'Repeaters quick actions menu with Log Completion and Postpone',
   },
   {
     heading: 'View your entire completion history.',
-    subheading: 'Whether you want to see the history of a single item, or all items chronologically, Repeaters has you covered.',
+    subheading: 'The History tab shows every completion in order, and each item keeps its own history too.',
     image: shot('history.webp'),
-    alt: 'Repeaters completion history timeline',
+    alt: 'Repeaters History tab listing completions by date',
+  },
+  {
+    heading: 'Make it yours with a theme color.',
+    subheading: 'Pick from 18 theme colors for buttons, icons and the tab bar. Turn on Monochromatic to show every group in it too.',
+    image: shot('theme.webp'),
+    alt: 'Repeaters in a pink theme color, with the theme color picker in Settings',
+    isNew: true,
   },
   {
     heading: 'Back up your data any time.',
     subheading: 'Export every group, item, and completion to a CSV file from Settings, and import it again whenever you need to.',
     image: shot('backup.webp'),
     alt: 'Repeaters settings with CSV export and import options',
-    isNew: true,
   },
   {
     heading: 'Stay synced across all your devices.',
-    subheading: 'Repeaters utilizes your own iCloud storage so that items, groups, and completions stay perfectly in sync.',
+    subheading: 'Repeaters uses your own iCloud storage, so items, groups, completions and even your settings stay in sync on iPhone and iPad.',
     image: shot('sync.webp'),
-    alt: 'Repeaters synced across iPhone and iPad with iCloud',
+    alt: 'Repeaters on iPad and iPhone, synced with iCloud',
   },
   {
     heading: 'Stunning across device appearance settings.',
@@ -114,7 +121,7 @@ meta.schema = {
   <!-- Intro -->
   <Waves />
   <section class="relative z-2 section bg-linear-to-b from-blue-950 to-blue-600">
-    <SectionHeading title="Stay on top of what never stops." subtitle="No more mental checklists, no more forgotten tasks." tone="dark" class="container" />
+    <SectionHeading title="Stay on top of what never stops." subtitle="Let the app remember your chores for you." tone="dark" class="container" />
     <div class="container mt-12 space-y-6 text-lg text-blue-200 text-balance md:text-center md:max-w-3xl mx-auto">
       <p>Life is full of repeating chores, things like changing the furnace filter, giving the dog a bath, or watering the plants. These things don't happen every day, never end, and need to get done.</p>
       <p>Repeaters is the iOS app that keeps track for you. Set it once, and get reminded exactly when you need to do it next.</p>
@@ -124,7 +131,7 @@ meta.schema = {
   <!-- Features -->
   <Waves rotate foreground="#155dfc" />
   <section class="bg-white section">
-    <SectionHeading title="Built for tasks that repeat." subtitle="Everything you need, and nothing you don't." class="container" />
+    <SectionHeading title="Built for tasks that repeat." subtitle="Simple tools for chores that keep coming back." class="container" />
     <div class="container mt-12 md:mt-24 space-y-16 md:space-y-24 max-w-5xl">
       {features.map((feature, index) => (
         <div class:list={[

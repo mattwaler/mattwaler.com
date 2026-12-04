@@ -15,7 +15,7 @@ const download = 'https://apps.apple.com/us/app/fitness-timer-simple/id165904770
 const features = [
   {
     heading: 'Set your work time in seconds.',
-    subheading: 'Slide or step your countdown anywhere from 5 seconds to 5 minutes. No menus, no presets to dig through.',
+    subheading: 'Slide or step your countdown anywhere from 5 seconds to 5 minutes, right from the main screen.',
     image: shot('countdown.webp'),
     alt: 'Intervals settings screen with the countdown slider',
   },
@@ -100,7 +100,7 @@ meta.schema = {
   <!-- Intro -->
   <Waves />
   <section class="relative z-2 section bg-linear-to-b from-blue-950 to-blue-600">
-    <SectionHeading title="Less tapping, more training." subtitle="No accounts, no subscriptions, no clutter." tone="dark" class="container" />
+    <SectionHeading title="Less tapping, more training." subtitle="Set it once and get moving." tone="dark" class="container" />
     <div class="container mt-12 space-y-6 text-lg text-blue-200 text-balance md:text-center md:max-w-3xl mx-auto">
       <p>Most fitness timers bury the one thing you need under workout plans, logins, and upsells. When you are mid-set, you just want to know how long until the next break.</p>
       <p>Intervals does exactly that. Three settings, one start button, and a clear signal when it's time to work and time to rest.</p>
@@ -110,7 +110,7 @@ meta.schema = {
   <!-- Features -->
   <Waves rotate foreground="#155dfc" />
   <section class="bg-white section">
-    <SectionHeading title="Built for work and rest." subtitle="Everything you need, and nothing you don't." class="container" />
+    <SectionHeading title="Built for work and rest." subtitle="A timer that stays out of your way." class="container" />
     <div class="container mt-12 md:mt-24 space-y-16 md:space-y-24 max-w-5xl">
       {features.map((feature, index) => (
         <div class:list={[
@@ -143,7 +143,7 @@ meta.schema = {
       <Privacy class="size-20 md:mx-auto text-blue-600" />
       <h2 class="h2 mt-6">Privacy-focused by nature.</h2>
       <p class="h6 mt-6 text-gray-600">
-        Intervals keeps your settings on your device and nowhere else. There are no accounts and no tracking, and I do not collect, nor do I even have the ability to access, any of your data.
+        Intervals keeps your settings on your device and nowhere else. It doesn't need an account or track you, and I have no way to access any of your data.
       </p>
     </div>
   </section>

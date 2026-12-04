@@ -1,0 +1,179 @@
+---
+import Layout from '../../layouts/Layout.astro'
+import Hero from '../../components/Hero.astro'
+import Waves from '../../components/Waves.astro'
+import SectionHeading from '../../components/SectionHeading.astro'
+import Privacy from '../../icons/Privacy.svg'
+import type { PageMeta } from '../../layouts/Layout.astro'
+import { SITE, personRef } from '../../data/schema'
+import { cdn } from '../../data/images.js'
+
+// Bump `v` whenever the images are replaced, since the CDN and browsers cache them for a month
+const shot = (file: string) => cdn(`mediator/${file}?v=1`)
+
+const download = 'https://apps.apple.com/us/app/mediator-track-media-backlog/id6840020350'
+
+const features = [
+  {
+    heading: 'Keep one list for everything.',
+    subheading: 'Movies, TV seasons, games, albums and books all go on Up Next. Tap a category at the top to see just that one, and hide the ones you never use.',
+    image: shot('up-next.webp'),
+    alt: 'Mediator Up Next list with movies, games, books and albums together',
+  },
+  {
+    heading: "Discover what's new and trending.",
+    subheading: 'Browse the newest and most popular releases in every category, and add anything that catches your eye in a single tap.',
+    image: shot('discover.webp'),
+    alt: 'Mediator Discover tab showing trending movies',
+  },
+  {
+    heading: 'Find anything worth your time.',
+    subheading: "Search for the thing you just heard about and add it straight to your list. Mediator fills in the artwork, the year and who made it, so you don't have to.",
+    image: shot('search.webp'),
+    alt: 'Mediator search results for Dune',
+  },
+  {
+    heading: 'Rate and review what you finish.',
+    subheading: 'Mark something finished, give it a star rating, half stars included, and jot down what you thought while it is still fresh.',
+    image: shot('review.webp'),
+    alt: 'A finished movie in Mediator with a five star rating and a short review',
+  },
+  {
+    heading: "Look back on everything you've finished.",
+    subheading: 'Finished keeps every rating and review in one place, so you can remember what you loved and why.',
+    image: shot('finished.webp'),
+    alt: 'Mediator Finished list with ratings on each item',
+  },
+  {
+    heading: 'Bring your library with you.',
+    subheading: 'Import your films from Letterboxd and your books from Goodreads, ratings and reviews included. Export everything to CSV whenever you want a backup.',
+    image: shot('import.webp'),
+    alt: 'Mediator settings with Letterboxd, Goodreads and CSV import options',
+  },
+  {
+    heading: 'Powered by great data sources.',
+    subheading: 'Mediator searches TMDB, TVmaze, RAWG, iTunes and Open Library. Movies and games need a free API key from TMDB and RAWG, and the app shows you where to get one.',
+    image: shot('sources.webp'),
+    alt: 'Mediator data source settings for TMDB, TVmaze, RAWG, iTunes Search and Open Library',
+  },
+  {
+    heading: 'Stay synced across iPhone and iPad.',
+    subheading: 'Your list lives in your own iCloud storage, so it looks the same on every device you own.',
+    image: shot('sync.webp'),
+    alt: 'Mediator on iPad and iPhone, synced with iCloud',
+  },
+  {
+    heading: 'Easy on the eyes, day or night.',
+    subheading: 'Mediator looks great in light and dark mode, in whichever of its 18 theme colors you like best.',
+    image: shot('dark.webp'),
+    alt: 'Mediator shown in light and dark mode',
+  },
+]
+
+const meta: PageMeta = {
+  title: 'Mediator is a free iPhone app for tracking your media backlog.',
+  description: 'Mediator is a free iOS app for tracking the movies, shows, games, albums and books you want to get to. Rate and review what you finish, synced with iCloud.',
+  ogImage: '/og-mediator.png',
+  ogImageAlt: 'The Mediator logo below a band of waves on a blue gradient background.',
+}
+
+const url = `${SITE}/mediator`
+const appId = `${url}#app`
+
+// The page describes the Mediator iOS app.
+meta.schema = {
+  breadcrumbs: [{ name: 'Mediator', url }],
+  page: { about: { '@id': appId }, mainEntity: { '@id': appId } },
+  nodes: [
+    {
+      '@type': 'MobileApplication',
+      '@id': appId,
+      name: 'Mediator',
+      alternateName: 'Mediator: Track Media Backlog',
+      description: meta.description,
+      url,
+      downloadUrl: download,
+      installUrl: download,
+      sameAs: [download],
+      image: shot('dark.webp'),
+      screenshot: features.map(feature => feature.image),
+      operatingSystem: 'iOS',
+      applicationCategory: 'EntertainmentApplication',
+      author: personRef,
+      offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+    },
+  ],
+}
+---
+
+<Layout meta={meta}>
+
+  <!-- Hero -->
+  <Hero
+    title="One home for your entire media backlog."
+    description="Movies, shows, games, albums and books, together in one list so you always know what to pick up next."
+    ctas={[{ label: 'Download on the App Store', href: download }]}
+    image={{ src: shot('dark.webp'), alt: 'Mediator app in light and dark mode', width: 700, height: 900 }}
+  />
+
+  <!-- Intro -->
+  <Waves />
+  <section class="relative z-2 section bg-linear-to-b from-blue-950 to-blue-600">
+    <SectionHeading title="Never lose track of what's next." subtitle="Keep every recommendation in one place." tone="dark" class="container" />
+    <div class="container mt-12 space-y-6 text-lg text-blue-200 text-balance md:text-center md:max-w-3xl mx-auto">
+      <p>A friend recommends a show, a trailer drops for a game, an album you've been waiting on finally comes out. By the time you sit down with some free time, you can't remember any of it.</p>
+      <p>Mediator keeps it all in one place. Add things when you hear about them, pick them up when you're ready, and look back on what you thought once you're done.</p>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <Waves rotate foreground="#155dfc" />
+  <section class="bg-white section">
+    <SectionHeading title="Built for everything you're into." subtitle="Watch it, play it, listen to it, read it." class="container" />
+    <div class="container mt-12 md:mt-24 space-y-16 md:space-y-24 max-w-5xl">
+      {features.map((feature, index) => (
+        <div class:list={[
+          'flex flex-col-reverse items-center gap-8 md:gap-16',
+          index % 2 ? 'md:flex-row-reverse' : 'md:flex-row',
+        ]}>
+          <div class="w-full md:w-1/2 space-y-3 text-balance">
+            <h4 class="h3">{feature.heading}</h4>
+            <p class="text-lg text-gray-600">{feature.subheading}</p>
+          </div>
+          <div class="w-full md:w-1/2">
+            <img
+              src={feature.image}
+              alt={feature.alt}
+              width="700"
+              height="900"
+              loading="lazy"
+              class="w-2/3 md:w-full h-auto mx-auto"
+            />
+          </div>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- Privacy -->
+  <Waves foreground="#f3f4f6" />
+  <section class="section bg-linear-to-b from-gray-100 to-white">
+    <div class="container md:text-center text-balance md:max-w-3xl">
+      <Privacy class="size-20 md:mx-auto text-blue-600" />
+      <h2 class="h2 mt-6">Private by design.</h2>
+      <p class="h6 mt-6 text-gray-600">
+        Mediator doesn't use accounts or servers of its own. Your list lives in your own iCloud storage, so I can't see any of it. Read the full <a href="/mediator/privacy-policy" class="underline underline-offset-4 hover:text-blue-600">privacy policy</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- Download -->
+  <Waves foreground="#162456" background="white" />
+  <section class="bg-linear-to-b from-blue-950 to-blue-600 section">
+    <SectionHeading title="Give your backlog a home." subtitle="Download Mediator for free and start keeping track of everything you want to watch, play, hear and read." tone="cta" class="container md:max-w-3xl">
+      <a href={download} class="button inline-block mt-12">Download on the App Store</a>
+    </SectionHeading>
+  </section>
+  <Waves rotate foreground="#155dfc" />
+
+</Layout>

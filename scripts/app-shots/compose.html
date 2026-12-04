@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>App shot</title>
+<style>
+  /*
+    One 700 × 900 transparent image of real simulator captures in device frames.
+    Pick the captures with the query string, relative to ~/Code:
+      ?back=Repeaters/…/1.png&front=Repeaters/…/3.png            two iPhones
+      ?back=Repeaters/…/ipad-1.png&front=Repeaters/…/1.png&ipad  iPad behind an iPhone
+  */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 700px; height: 900px; overflow: hidden; background: transparent; }
+
+  .device { position: absolute; }
+  .device img { display: block; width: 100%; }
+
+  /* iPhone: a black bezel inside a titanium rim, with side buttons. */
+  .phone {
+    padding: 13px;
+    background: #0b0b0d;
+    border-radius: 62px;
+    box-shadow:
+      inset 0 0 0 2px #3b3b40,
+      0 0 0 1.5px #1d1d21,
+      0 24px 48px rgba(15, 23, 42, .22);
+  }
+  .phone img { border-radius: 50px; }
+  .phone .button {
+    position: absolute;
+    width: 4px;
+    background: #2a2a2e;
+  }
+  .phone .button.left { left: -4px; border-radius: 3px 0 0 3px; }
+  .phone .button.right { right: -4px; border-radius: 0 3px 3px 0; }
+
+  /* iPad: thinner frame, softer corners. */
+  .ipad {
+    padding: 14px;
+    background: #0b0b0d;
+    border-radius: 30px;
+    box-shadow:
+      inset 0 0 0 2px #3b3b40,
+      0 0 0 1.5px #1d1d21,
+      0 24px 48px rgba(15, 23, 42, .18);
+  }
+  .ipad img { border-radius: 17px; }
+
+  /* Two iPhones: one up and to the left, one down and to the right, in front. */
+  .pair .back { left: 34px; top: 28px; width: 384px; }
+  .pair .front { left: 316px; top: 142px; width: 350px; }
+
+  /* An iPad behind an iPhone. */
+  .tablet .back { left: 24px; top: 40px; width: 470px; }
+  .tablet .front { left: 370px; top: 236px; width: 300px; }
+  .tablet .front { padding: 11px; border-radius: 52px; }
+  .tablet .front img { border-radius: 42px; }
+</style>
+</head>
+<body>
+<script>
+  const params = new URLSearchParams(location.search)
+  const root = '../../../' // ~/Code, from mattwaler.com/scripts/app-shots
+  document.body.className = params.has('ipad') ? 'tablet' : 'pair'
+
+  const device = (src, kind, slot) => {
+    const el = document.createElement('div')
+    el.className = `device ${kind} ${slot}`
+    const img = document.createElement('img')
+    img.src = root + src
+    el.append(img)
+    if (kind === 'phone') {
+      // Action button, volume up and down on the left; side button on the right, as fractions of height.
+      for (const [side, top, height] of [['left', .17, .04], ['left', .245, .075], ['left', .335, .075], ['right', .27, .11]]) {
+        const button = document.createElement('span')
+        button.className = `button ${side}`
+        button.style.top = `${top * 100}%`
+        button.style.height = `${height * 100}%`
+        el.append(button)
+      }
+    }
+    document.body.append(el)
+  }
+
+  device(params.get('back'), params.has('ipad') ? 'ipad' : 'phone', 'back')
+  device(params.get('front'), 'phone', 'front')
+</script>
+</body>
+</html>

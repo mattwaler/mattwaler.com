@@ -21,6 +21,7 @@ export const GET: APIRoute = async () => {
     '## iPhone apps',
     '',
     link('Repeaters', '/repeaters', 'A free iOS app for recurring tasks and chores, with reminders and completion history.'),
+    link('Mediator', '/mediator', 'A free iOS app for tracking the movies, shows, games, albums and books you want to get to, with ratings and reviews.'),
     link('Intervals', '/intervals', 'A free, no-fuss interval timer for workouts.'),
     '',
     '## Work',

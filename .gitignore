@@ -5,3 +5,6 @@ node_modules
 
 # Local secrets
 .env
+
+# Rendered app images, uploaded to the CDN by hand
+scripts/app-shots/out
